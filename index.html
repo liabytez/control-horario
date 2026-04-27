@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Horario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">⏱</div>
+            <h1>Control<br>Horario</h1>
+        </div>
+
+        <div class="form-group">
+            <label for="nombre">Empleado</label>
+            <input id="nombre" placeholder="Tu nombre completo" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+            <label for="hora">Hora del fichaje</label>
+            <div class="hora-wrapper">
+                <input type="time" id="hora">
+                <button class="btn-now" onclick="setHoraActual()" title="Usar hora actual">⟳ Ahora</button>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn entrada" onclick="ficharEntrada()">
+                <span class="btn-icon">→</span>
+                <span>Fichar Entrada</span>
+            </button>
+            <button class="btn salida" onclick="ficharSalida()">
+                <span class="btn-icon">←</span>
+                <span>Fichar Salida</span>
+            </button>
+        </div>
+
+        <div id="toast" class="toast"></div>
+
+        <div class="sidebar-footer">
+            <div id="estado-label" class="estado-label">Sin fichajes activos</div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <h2 class="topbar-title">Panel de registros</h2>
+            <div id="fecha-hoy" class="fecha-hoy"></div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card card-chart">
+                <div class="card-header">
+                    <h3>Horas por día</h3>
+                    <span class="card-badge">Gráfica</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="grafica"></canvas>
+                </div>
+            </div>
+
+            <div class="card card-historial">
+                <div class="card-header">
+                    <h3>Historial</h3>
+                    <span class="card-badge" id="total-dias">0 días</span>
+                </div>
+                <div id="historial" class="historial-lista"></div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="js/script.js"></script>
+
+</body>
+
+</html>
